@@ -13,6 +13,10 @@ export const SpeedLimit = z.int().min(10).max(200);
 
 export type SpeedLimit = z.infer<typeof SpeedLimit>;
 
+export const KmPerLitre = z.number().gt(0).max(200);
+
+export type KmPerLitre = z.infer<typeof KmPerLitre>;
+
 export const Motion = z.enum(['driving', 'idle', 'parked']);
 
 export type Motion = z.infer<typeof Motion>;
@@ -60,6 +64,7 @@ export const Vehicle = z.object({
   expired: z.boolean(),
   speedLimitKmh: SpeedLimit,
   odometerM: z.number().min(0),
+  kmPerLitre: KmPerLitre.nullable(),
   state: VehicleState.nullable(),
 });
 
@@ -78,6 +83,7 @@ export type Vehicles = z.infer<typeof Vehicles>;
 export const UpdateVehicleRequest = z.object({
   name: Name,
   driverName: Name.nullable(),
+  kmPerLitre: KmPerLitre.nullable().optional(),
 });
 
 export type UpdateVehicleRequest = z.infer<typeof UpdateVehicleRequest>;
