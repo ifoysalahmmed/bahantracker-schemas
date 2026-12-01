@@ -113,6 +113,7 @@ export const ApiErrorCode = z.enum([
   'expired',
   'account_cap_reached',
   'too_many_tries',
+  'too_large',
   'not_found',
   'internal',
 ]);
