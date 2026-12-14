@@ -23,6 +23,14 @@ const listOrAll = (value: {
   vehicleIds: string[];
 }): boolean => !value.allVehicles || value.vehicleIds.length === 0;
 
+const managerOnlyForStaff = (value: {
+  role: SubRole;
+  managedById?: string | null | undefined;
+}): boolean =>
+  value.role !== 'manager' ||
+  value.managedById === null ||
+  value.managedById === undefined;
+
 export const SubAccount = z.object({
   id: z.string(),
   name: z.string(),
@@ -53,9 +61,13 @@ export const CreateSubAccountRequest = z
     phone: Phone.optional(),
     allVehicles: z.boolean(),
     vehicleIds: VehicleIds,
+    managedById: Id.nullable().optional(),
   })
   .refine(listOrAll, {
     path: ['vehicleIds'],
+  })
+  .refine(managerOnlyForStaff, {
+    path: ['managedById'],
   });
 
 export type CreateSubAccountRequest = z.infer<typeof CreateSubAccountRequest>;
@@ -68,9 +80,13 @@ export const UpdateSubAccountRequest = z
     phone: Phone.nullable(),
     allVehicles: z.boolean(),
     vehicleIds: VehicleIds,
+    managedById: Id.nullable().optional(),
   })
   .refine(listOrAll, {
     path: ['vehicleIds'],
+  })
+  .refine(managerOnlyForStaff, {
+    path: ['managedById'],
   });
 
 export type UpdateSubAccountRequest = z.infer<typeof UpdateSubAccountRequest>;
