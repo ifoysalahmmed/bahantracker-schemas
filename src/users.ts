@@ -1,17 +1,14 @@
 import { z } from 'zod';
 import {
   AccountStatus,
-  ClientRole,
   Email,
   Name,
   Phone,
+  RoleName,
+  UserRights,
   Username,
 } from './accounts.js';
-import { Id, NamedId, UtcTime } from './common.js';
-
-export const SubRole = ClientRole.exclude(['client']);
-
-export type SubRole = z.infer<typeof SubRole>;
+import { Id, UtcTime } from './common.js';
 
 const VehicleIds = z
   .array(Id)
@@ -23,25 +20,17 @@ const listOrAll = (value: {
   vehicleIds: string[];
 }): boolean => !value.allVehicles || value.vehicleIds.length === 0;
 
-const managerOnlyForStaff = (value: {
-  role: SubRole;
-  managedById?: string | null | undefined;
-}): boolean =>
-  value.role !== 'manager' ||
-  value.managedById === null ||
-  value.managedById === undefined;
-
 export const SubAccount = z.object({
   id: z.string(),
   name: z.string(),
   username: z.string(),
   email: z.string().nullable(),
   phone: z.string().nullable(),
-  role: SubRole,
+  roleName: z.string(),
+  rights: UserRights,
   status: AccountStatus,
   allVehicles: z.boolean(),
   vehicleIds: z.array(z.string()),
-  managedBy: NamedId.nullable(),
   lastSignInAt: UtcTime.nullable(),
   createdAt: UtcTime,
 });
@@ -56,18 +45,15 @@ export const CreateSubAccountRequest = z
   .object({
     name: Name,
     username: Username,
-    role: SubRole,
+    roleName: RoleName,
+    rights: UserRights,
     email: Email.optional(),
     phone: Phone.optional(),
     allVehicles: z.boolean(),
     vehicleIds: VehicleIds,
-    managedById: Id.nullable().optional(),
   })
   .refine(listOrAll, {
     path: ['vehicleIds'],
-  })
-  .refine(managerOnlyForStaff, {
-    path: ['managedById'],
   });
 
 export type CreateSubAccountRequest = z.infer<typeof CreateSubAccountRequest>;
@@ -75,18 +61,19 @@ export type CreateSubAccountRequest = z.infer<typeof CreateSubAccountRequest>;
 export const UpdateSubAccountRequest = z
   .object({
     name: Name,
-    role: SubRole,
+    roleName: RoleName,
+    rights: UserRights,
     email: Email.nullable(),
     phone: Phone.nullable(),
     allVehicles: z.boolean(),
     vehicleIds: VehicleIds,
-    managedById: Id.nullable().optional(),
   })
   .refine(listOrAll, {
     path: ['vehicleIds'],
-  })
-  .refine(managerOnlyForStaff, {
-    path: ['managedById'],
   });
 
 export type UpdateSubAccountRequest = z.infer<typeof UpdateSubAccountRequest>;
+
+export const UserRoleNames = z.array(z.string());
+
+export type UserRoleNames = z.infer<typeof UserRoleNames>;
