@@ -1,5 +1,13 @@
 import { z } from 'zod';
-import { ClientRole, Password, Phone, Role, StaffRole } from './accounts.js';
+import {
+  ClientRole,
+  Password,
+  Phone,
+  Role,
+  RoleName,
+  StaffRole,
+  UserRights,
+} from './accounts.js';
 import { AlarmPreferences } from './alarms.js';
 import { NamedId, UtcTime } from './common.js';
 
@@ -46,6 +54,8 @@ export type Me = z.infer<typeof Me>;
 
 export const ClientMe = Me.extend({
   role: ClientRole,
+  roleName: RoleName.nullable(),
+  rights: UserRights,
   client: NamedId,
   alarmPreferences: AlarmPreferences,
   viewedBy: z

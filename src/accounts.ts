@@ -6,9 +6,7 @@ export const Role = z.enum([
   'reseller',
   'installer',
   'client',
-  'manager',
-  'employee',
-  'driver',
+  'user',
 ]);
 
 export type Role = z.infer<typeof Role>;
@@ -22,18 +20,27 @@ export const StaffRole = Role.extract([
 
 export type StaffRole = z.infer<typeof StaffRole>;
 
-export const ClientRole = Role.extract([
-  'client',
-  'manager',
-  'employee',
-  'driver',
-]);
+export const ClientRole = Role.extract(['client', 'user']);
 
 export type ClientRole = z.infer<typeof ClientRole>;
 
 export const ManagedStaffRole = StaffRole.exclude(['super_user']);
 
 export type ManagedStaffRole = z.infer<typeof ManagedStaffRole>;
+
+export const UserRight = z.enum(['reports', 'zones', 'vehicles', 'engine_lock']);
+
+export type UserRight = z.infer<typeof UserRight>;
+
+export const UserRights = z
+  .array(UserRight)
+  .refine((rights) => new Set(rights).size === rights.length);
+
+export type UserRights = z.infer<typeof UserRights>;
+
+export const RoleName = z.string().trim().min(1).max(40);
+
+export type RoleName = z.infer<typeof RoleName>;
 
 export const AccountStatus = z.enum(['active', 'disabled']);
 
