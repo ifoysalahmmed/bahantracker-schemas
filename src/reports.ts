@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { DateOnly, Id, IMEI, UtcTime } from './common.js';
-import { Latitude, Longitude } from './history.js';
+import { AlarmType, Latitude, Longitude } from './history.js';
 import { KmPerLitre } from './vehicles.js';
 
 export const ReportName = z.enum([
@@ -9,6 +9,7 @@ export const ReportName = z.enum([
   'travel_sheet',
   'overspeeds',
   'object_information',
+  'events',
 ]);
 
 export type ReportName = z.infer<typeof ReportName>;
@@ -176,3 +177,23 @@ export const ObjectInformationReport = z.object({
 });
 
 export type ObjectInformationReport = z.infer<typeof ObjectInformationReport>;
+
+export const ReportEvent = z.object({
+  type: AlarmType,
+  time: UtcTime,
+  place: ReportPlace,
+});
+
+export type ReportEvent = z.infer<typeof ReportEvent>;
+
+export const EventsObject = ReportObject.extend({
+  events: z.array(ReportEvent),
+});
+
+export type EventsObject = z.infer<typeof EventsObject>;
+
+export const EventsReport = z.object({
+  objects: z.array(EventsObject),
+});
+
+export type EventsReport = z.infer<typeof EventsReport>;
