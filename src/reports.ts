@@ -10,6 +10,8 @@ export const ReportName = z.enum([
   'overspeeds',
   'object_information',
   'events',
+  'offline',
+  'zone_visits',
 ]);
 
 export type ReportName = z.infer<typeof ReportName>;
@@ -197,3 +199,46 @@ export const EventsReport = z.object({
 });
 
 export type EventsReport = z.infer<typeof EventsReport>;
+
+export const OfflineRow = z.object({
+  objectId: z.string(),
+  name: z.string(),
+  plate: z.string().nullable(),
+  imei: IMEI.nullable(),
+  inactiveDate: DateOnly,
+  odometerM: z.number().min(0),
+  lastSeen: UtcTime.nullable(),
+  offlineS: z.int().min(0).nullable(),
+  lastPlace: ReportPlace.nullable(),
+  driverName: z.string().nullable(),
+});
+
+export type OfflineRow = z.infer<typeof OfflineRow>;
+
+export const OfflineReport = z.object({
+  rows: z.array(OfflineRow),
+});
+
+export type OfflineReport = z.infer<typeof OfflineReport>;
+
+export const ZoneVisitRow = z.object({
+  enter: UtcTime,
+  exit: UtcTime.nullable(),
+  zoneName: z.string(),
+  place: ReportPlace,
+});
+
+export type ZoneVisitRow = z.infer<typeof ZoneVisitRow>;
+
+export const ZoneVisitsObject = ReportObject.extend({
+  visits: z.array(ZoneVisitRow),
+});
+
+export type ZoneVisitsObject = z.infer<typeof ZoneVisitsObject>;
+
+export const ZoneVisitsReport = z.object({
+  objects: z.array(ZoneVisitsObject),
+  now: UtcTime,
+});
+
+export type ZoneVisitsReport = z.infer<typeof ZoneVisitsReport>;
