@@ -76,6 +76,10 @@ export const OdometerRequest = z.object({
 
 export type OdometerRequest = z.infer<typeof OdometerRequest>;
 
+export const KmPerLitre = z.number().gt(0).max(200);
+
+export type KmPerLitre = z.infer<typeof KmPerLitre>;
+
 export const DeviceModel = z.object({
   id: z.string(),
   name: z.string(),
@@ -105,6 +109,7 @@ export type FittedDevice = z.infer<typeof FittedDevice>;
 export const TrackedObject = z.object({
   id: z.string(),
   client: NamedId,
+  package: NamedId,
   name: z.string(),
   plate: z.string().nullable(),
   type: ObjectType,

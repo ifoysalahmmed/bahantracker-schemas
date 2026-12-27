@@ -16,6 +16,7 @@ export const ActivityAction = z.enum([
   'client.enable',
   'client.delete',
   'client.account_cap_change',
+  'client.package_change',
   'client.reseller_change',
   'client.login_as',
   'client.login_as_end',
@@ -24,11 +25,15 @@ export const ActivityAction = z.enum([
   'object.device_change',
   'object.device_move',
   'object.expiry_change',
+  'object.package_change',
   'object.disable',
   'object.enable',
   'object.speed_limit_change',
   'object.odometer_change',
   'object.alarm_settings_change',
+  'package.create',
+  'package.update',
+  'package.delete',
   'zone.create',
   'zone.update',
   'zone.delete',
@@ -36,6 +41,12 @@ export const ActivityAction = z.enum([
 
 export type ActivityAction = z.infer<typeof ActivityAction>;
 
-export const TargetType = z.enum(['account', 'client', 'object', 'zone']);
+export const TargetType = z.enum([
+  'account',
+  'client',
+  'object',
+  'package',
+  'zone',
+]);
 
 export type TargetType = z.infer<typeof TargetType>;
