@@ -9,6 +9,7 @@ export * from './dashboard.js';
 export * from './device-record.js';
 export * from './history.js';
 export * from './leads.js';
+export * from './log.js';
 export * from './objects.js';
 export * from './packages.js';
 export * from './queue.js';

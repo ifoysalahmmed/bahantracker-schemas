@@ -1,4 +1,14 @@
 import { z } from 'zod';
+import { Role } from './accounts.js';
+
+export const ActorRole = z.enum([
+  ...Role.options,
+  'manager',
+  'employee',
+  'driver',
+]);
+
+export type ActorRole = z.infer<typeof ActorRole>;
 
 export const ActivityAction = z.enum([
   'account.create',
