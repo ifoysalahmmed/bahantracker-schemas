@@ -37,6 +37,8 @@ export const ActivityAction = z.enum([
   'zone.create',
   'zone.update',
   'zone.delete',
+  'lead.contact',
+  'lead.reopen',
 ]);
 
 export type ActivityAction = z.infer<typeof ActivityAction>;
@@ -44,6 +46,7 @@ export type ActivityAction = z.infer<typeof ActivityAction>;
 export const TargetType = z.enum([
   'account',
   'client',
+  'lead',
   'object',
   'package',
   'zone',
