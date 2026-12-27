@@ -1,7 +1,8 @@
 import { z } from 'zod';
 import { Name } from './accounts.js';
 import { DateOnly, Percent, UtcTime } from './common.js';
-import { ObjectType } from './objects.js';
+import { KmPerLitre, ObjectType } from './objects.js';
+import { VehicleSold } from './packages.js';
 
 export const OFFLINE_AFTER_S = 600;
 
@@ -12,10 +13,6 @@ export const DEFAULT_SPEED_LIMIT_KMH = 80;
 export const SpeedLimit = z.int().min(10).max(200);
 
 export type SpeedLimit = z.infer<typeof SpeedLimit>;
-
-export const KmPerLitre = z.number().gt(0).max(200);
-
-export type KmPerLitre = z.infer<typeof KmPerLitre>;
 
 export const Motion = z.enum(['driving', 'idle', 'parked']);
 
@@ -65,6 +62,7 @@ export const Vehicle = z.object({
   speedLimitKmh: SpeedLimit,
   odometerM: z.number().min(0),
   kmPerLitre: KmPerLitre.nullable(),
+  sold: VehicleSold,
   state: VehicleState.nullable(),
 });
 

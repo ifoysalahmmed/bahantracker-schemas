@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { DateOnly, Id, IMEI, UtcTime } from './common.js';
 import { AlarmType, Latitude, Longitude } from './history.js';
-import { KmPerLitre } from './vehicles.js';
+import { KmPerLitre } from './objects.js';
 
 export const ReportName = z.enum([
   'general_information',

@@ -10,6 +10,7 @@ import {
 } from './accounts.js';
 import { AlarmPreferences } from './alarms.js';
 import { NamedId, UtcTime } from './common.js';
+import { Sold } from './packages.js';
 
 const EnteredPassword = z.string().min(1).max(128);
 
@@ -56,6 +57,7 @@ export const ClientMe = Me.extend({
   role: ClientRole,
   roleName: RoleName.nullable(),
   rights: UserRights,
+  sold: Sold,
   client: NamedId,
   alarmPreferences: AlarmPreferences,
   viewedBy: z
@@ -117,6 +119,7 @@ export const ApiErrorCode = z.enum([
   'wrong_password',
   'already_taken',
   'has_objects',
+  'in_use',
   'imei_taken',
   'no_device',
   'wrong_code',
