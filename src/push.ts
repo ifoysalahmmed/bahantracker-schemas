@@ -8,7 +8,7 @@ export const PushLanguage = z.enum(['bn', 'en']);
 
 export type PushLanguage = z.infer<typeof PushLanguage>;
 
-export const PushToken = z.string().regex(/^[\x21-\x7e]{1,4096}$/);
+export const PushToken = z.string().regex(/^[\x21-\x7e]{1,2048}$/);
 
 export type PushToken = z.infer<typeof PushToken>;
 
