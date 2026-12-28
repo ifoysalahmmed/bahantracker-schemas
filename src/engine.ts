@@ -16,7 +16,7 @@ export const ENGINE_SEND_S = 5;
 
 export const ENGINE_ANSWER_S = 20;
 
-export const CommandSet = z.enum(['bw08']);
+export const CommandSet = z.enum(['bw08', 'relay']);
 
 export type CommandSet = z.infer<typeof CommandSet>;
 
@@ -94,6 +94,7 @@ export const EngineSendResult = z.enum([
   'written',
   'not_connected',
   'not_supported',
+  'disabled',
   'moving',
   'speed_unknown',
   'too_late',
@@ -164,6 +165,7 @@ export type EngineCommand = z.infer<typeof EngineCommand>;
 
 export const EngineStatus = z.object({
   unavailable: EngineUnavailable.nullable(),
+  canUnlock: z.boolean(),
   locked: z.boolean().nullable(),
   command: EngineCommand.nullable(),
 });
