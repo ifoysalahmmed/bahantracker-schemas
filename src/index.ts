@@ -6,6 +6,7 @@ export * from './auth.js';
 export * from './clients.js';
 export * from './common.js';
 export * from './dashboard.js';
+export * from './device-check.js';
 export * from './device-record.js';
 export * from './engine.js';
 export * from './history.js';

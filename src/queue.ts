@@ -24,6 +24,8 @@ export const ENGINE_REQUESTS = 'device.engine.requests';
 
 export const ENGINE_ANSWERS = 'device.engine.answers';
 
+export const TRACKER_REQUESTS = 'device.check.requests';
+
 export const ENGINE_SUBJECTS = 'engine.>';
 
 export const engineSubject = (clientId: string): string => `engine.${clientId}`;
