@@ -4,7 +4,12 @@ import { Id, NamedId, UtcTime } from './common.js';
 import { AlarmType } from './history.js';
 import { ReportName } from './reports.js';
 
-export const PackageFeature = z.enum(['dashboard', 'history', 'zones']);
+export const PackageFeature = z.enum([
+  'dashboard',
+  'history',
+  'zones',
+  'engine_lock',
+]);
 
 export type PackageFeature = z.infer<typeof PackageFeature>;
 
