@@ -8,6 +8,8 @@ export const SPEED_VALID_S = 120;
 
 export const CLOCK_AHEAD_S = 30;
 
+export const SLOW_LATE_S = 30;
+
 export const TRACKER_HEARD_S = 600;
 
 export const LOCK_WAIT_S = 1800;
@@ -47,6 +49,7 @@ export interface SpeedReading {
 
 export interface EngineEvidence {
   speed: SpeedReading | null;
+  fastAt: number | null;
   ignition: boolean | null;
   ignitionSeenOn: boolean;
   heardAt: number | null;
@@ -57,15 +60,33 @@ export type LockCheck = 'allowed' | 'moving' | 'unknown';
 export const isFreshTime = (time: number, now: number): boolean =>
   now - time <= SPEED_VALID_S * 1000 && time - now <= CLOCK_AHEAD_S * 1000;
 
-export const checkLock = (evidence: EngineEvidence, now: number): LockCheck => {
-  const { speed, ignition, ignitionSeenOn, heardAt } = evidence;
+export const isPromptTime = (time: number, receivedAt: number): boolean =>
+  receivedAt - time <= SLOW_LATE_S * 1000 &&
+  time - receivedAt <= CLOCK_AHEAD_S * 1000;
 
-  if (
+export const checkLock = (evidence: EngineEvidence, now: number): LockCheck => {
+  const { speed, fastAt, ignition, ignitionSeenOn, heardAt } = evidence;
+  const fresh =
     speed !== null &&
     isFreshTime(speed.time, now) &&
-    isFreshTime(speed.receivedAt, now)
+    isFreshTime(speed.receivedAt, now);
+
+  if (fresh && speed.kmh > LOCK_MAX_SPEED_KMH) {
+    return 'moving';
+  }
+
+  const slow = fresh && isPromptTime(speed.time, speed.receivedAt);
+  const fastLately = fastAt !== null && now - fastAt <= SPEED_VALID_S * 1000;
+
+  if (
+    fastLately &&
+    !(slow && speed.receivedAt > fastAt && speed.time > fastAt)
   ) {
-    return speed.kmh <= LOCK_MAX_SPEED_KMH ? 'allowed' : 'moving';
+    return 'moving';
+  }
+
+  if (slow) {
+    return 'allowed';
   }
 
   const connected =
