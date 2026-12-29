@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { Name } from './accounts.js';
 import { DateOnly, Percent, UtcTime } from './common.js';
+import { EngineStatus } from './engine.js';
 import { KmPerLitre, ObjectType } from './objects.js';
 import { VehicleSold } from './packages.js';
 
@@ -63,6 +64,7 @@ export const Vehicle = z.object({
   odometerM: z.number().min(0),
   kmPerLitre: KmPerLitre.nullable(),
   sold: VehicleSold,
+  engine: EngineStatus,
   state: VehicleState.nullable(),
 });
 

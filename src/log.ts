@@ -27,6 +27,7 @@ export const LogTextField = z.enum([
   'driverName',
   'trackerModel',
   'package',
+  'reason',
 ]);
 
 export type LogTextField = z.infer<typeof LogTextField>;
@@ -127,6 +128,9 @@ export const ClientLogAction = ActivityAction.extract([
   'object.speed_limit_change',
   'object.odometer_change',
   'object.alarm_settings_change',
+  'engine.lock',
+  'engine.unlock',
+  'engine.cancel',
   'zone.create',
   'zone.update',
   'zone.delete',
