@@ -1,6 +1,7 @@
 export * from './accounts.js';
 export * from './activity.js';
 export * from './addresses.js';
+export * from './admin-dashboard.js';
 export * from './alarms.js';
 export * from './auth.js';
 export * from './clients.js';
@@ -17,6 +18,7 @@ export * from './packages.js';
 export * from './push.js';
 export * from './queue.js';
 export * from './reports.js';
+export * from './staff-log.js';
 export * from './staff.js';
 export * from './users.js';
 export * from './vehicles.js';

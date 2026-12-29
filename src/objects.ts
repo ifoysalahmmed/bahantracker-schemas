@@ -41,6 +41,10 @@ export const ObjectExpiry = z.enum(['expired', 'expiring', 'valid']);
 
 export type ObjectExpiry = z.infer<typeof ObjectExpiry>;
 
+export const ObjectConnection = z.enum(['online', 'offline', 'never']);
+
+export type ObjectConnection = z.infer<typeof ObjectConnection>;
+
 const IMEI_RULES: Record<ImeiRule, RegExp> = {
   imei_15: /^[0-9]{15}$/,
   digits: /^[0-9]{6,20}$/,
@@ -137,6 +141,7 @@ export const ObjectsQuery = PageQuery.extend({
   clientId: Id.optional(),
   status: ObjectStatus.optional(),
   expiry: ObjectExpiry.optional(),
+  connection: ObjectConnection.optional(),
 });
 
 export type ObjectsQuery = z.infer<typeof ObjectsQuery>;

@@ -4,6 +4,7 @@ import { ActivityAction } from './activity.js';
 import { ClientType } from './clients.js';
 import { DateOnly, UtcTime } from './common.js';
 import { AlarmType } from './history.js';
+import { changed, inOrder, listed } from './log-parts.js';
 import { ObjectType } from './objects.js';
 import { ZoneColor, ZoneKind } from './zones.js';
 
@@ -67,23 +68,6 @@ export const LogNames = z.object({
 });
 
 export type LogNames = z.infer<typeof LogNames>;
-
-const changed = <F extends z.ZodType, V extends z.ZodType>(
-  field: F,
-  value: V,
-) =>
-  z.object({
-    field,
-    old: value.nullable(),
-    new: value.nullable(),
-  });
-
-const listed = <F extends z.ZodType, V extends z.ZodType>(field: F, value: V) =>
-  z.object({
-    field,
-    added: value,
-    removed: value,
-  });
 
 export const LogChange = z.discriminatedUnion('field', [
   changed(LogTextField, z.string()),
@@ -188,19 +172,17 @@ export const LogEntryQuery = z.object({
 
 export type LogEntryQuery = z.infer<typeof LogEntryQuery>;
 
-export const LogQuery = LogEntryQuery.extend({
+export const LogRange = z.object({
   from: UtcTime.optional(),
   to: UtcTime.optional(),
   cursor: LogCursor.optional(),
-}).refine(
-  (value) =>
-    value.from === undefined ||
-    value.to === undefined ||
-    Date.parse(value.to) > Date.parse(value.from),
-  {
-    path: ['to'],
-  },
-);
+});
+
+export type LogRange = z.infer<typeof LogRange>;
+
+export const LogQuery = LogEntryQuery.extend(LogRange.shape).refine(inOrder, {
+  path: ['to'],
+});
 
 export type LogQuery = z.infer<typeof LogQuery>;
 
