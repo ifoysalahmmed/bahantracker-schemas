@@ -123,6 +123,7 @@ export const ApiErrorCode = z.enum([
   'imei_taken',
   'no_device',
   'no_engine_lock',
+  'no_relay',
   'command_open',
   'not_waiting',
   'wrong_code',

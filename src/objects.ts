@@ -123,6 +123,7 @@ export const TrackedObject = z.object({
   inactiveDate: DateOnly,
   expired: z.boolean(),
   serverAddress: ServerAddress,
+  relayFitted: z.boolean(),
   status: ObjectStatus,
   device: FittedDevice.nullable(),
   lastSeenAt: UtcTime.nullable(),
@@ -195,6 +196,7 @@ const datesInOrder = (value: {
 export const CreateObjectRequest = NewObjectFields.extend({
   imei: ImeiInput,
   modelId: Id,
+  relayFitted: z.boolean().optional(),
 }).refine(datesInOrder, {
   path: ['inactiveDate'],
 });
@@ -214,6 +216,7 @@ export const UpdateObjectRequest = z.object({
   sim: Sim.nullable(),
   installationDate: DateOnly,
   serverAddress: ServerAddress,
+  relayFitted: z.boolean().optional(),
 });
 
 export type UpdateObjectRequest = z.infer<typeof UpdateObjectRequest>;

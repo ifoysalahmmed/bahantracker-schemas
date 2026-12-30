@@ -51,6 +51,7 @@ export const LogFlagField = z.enum([
   'allVehicles',
   'alarmOnEnter',
   'alarmOnExit',
+  'relayFitted',
 ]);
 
 export type LogFlagField = z.infer<typeof LogFlagField>;
