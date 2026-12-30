@@ -158,6 +158,7 @@ export const EngineUnavailable = z.enum([
   'not_sold',
   'no_device',
   'not_supported',
+  'no_relay',
 ]);
 
 export type EngineUnavailable = z.infer<typeof EngineUnavailable>;
